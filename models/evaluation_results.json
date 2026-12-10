@@ -1,0 +1,72 @@
+{
+  "random_state": 42,
+  "features": [
+    "Area",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "Eccentricity",
+    "ConvexArea",
+    "Extent",
+    "Perimeter"
+  ],
+  "label_mapping": {
+    "Kecimen": 0,
+    "Besni": 1
+  },
+  "train_size": 720,
+  "test_size": 180,
+  "logreg_cv_5fold_f1_mean": 0.8446,
+  "logreg_cv_5fold_auc_mean": 0.9169,
+  "mlp_best_params": {
+    "activation": "tanh",
+    "alpha": 0.001,
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "learning_rate_init": 0.01
+  },
+  "mlp_best_cv_roc_auc": 0.9213,
+  "mlp_n_iter": 31,
+  "confusion_matrix_logreg": {
+    "TN": 85,
+    "FP": 5,
+    "FN": 9,
+    "TP": 81
+  },
+  "confusion_matrix_mlp_best": {
+    "TN": 83,
+    "FP": 7,
+    "FN": 8,
+    "TP": 82
+  },
+  "comparison": [
+    {
+      "Model": "Logistic Regression (Baseline)",
+      "Train Accuracy": 0.8569,
+      "Test Accuracy": 0.9222,
+      "Precision": 0.9419,
+      "Recall": 0.9,
+      "F1-Score": 0.9205,
+      "ROC-AUC": 0.959
+    },
+    {
+      "Model": "MLP (Default)",
+      "Train Accuracy": 0.8597,
+      "Test Accuracy": 0.9222,
+      "Precision": 0.9634,
+      "Recall": 0.8778,
+      "F1-Score": 0.9186,
+      "ROC-AUC": 0.9552
+    },
+    {
+      "Model": "MLP Tuned (Best Model)",
+      "Train Accuracy": 0.8583,
+      "Test Accuracy": 0.9167,
+      "Precision": 0.9213,
+      "Recall": 0.9111,
+      "F1-Score": 0.9162,
+      "ROC-AUC": 0.9569
+    }
+  ]
+}
