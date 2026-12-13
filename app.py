@@ -10,6 +10,252 @@ st.set_page_config(
     page_title="Klasifikasi Varietas Kismis — Kelompok Melati",
     page_icon="🍇",
     layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# Custom CSS untuk tampilan modern, elegan, dan bersih
+st.markdown(
+    """
+    <style>
+    /* Sembunyikan menu & footer bawaan Streamlit */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+
+    /* Latar belakang utama & tipografi */
+    .stApp {
+        background-color: #FAF8FA;
+        color: #1F2421;
+    }
+
+    .block-container {
+        padding-top: 1.5rem;
+        padding-bottom: 2.5rem;
+        max-width: 1240px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+        background: linear-gradient(135deg, #6B2D5C 0%, #4E1F43 60%, #8A5233 100%);
+        padding: 1.75rem 2rem;
+        border-radius: 16px;
+        color: #FFFFFF;
+        box-shadow: 0 8px 24px rgba(107, 45, 92, 0.16);
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-title {
+        font-size: 1.85rem;
+        font-weight: 700;
+        margin: 0 0 0.45rem 0;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+    }
+    .hero-subtitle {
+        font-size: 0.98rem;
+        color: rgba(255, 255, 255, 0.90);
+        margin: 0 0 1rem 0;
+        line-height: 1.5;
+    }
+    .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .hero-badge {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #FFFFFF;
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.80rem;
+        font-weight: 600;
+        backdrop-filter: blur(4px);
+    }
+    .hero-badge-gold {
+        background: rgba(200, 138, 54, 0.28);
+        border: 1px solid rgba(235, 179, 98, 0.55);
+        color: #FFF4E0;
+    }
+
+    /* Sidebar Info Cards */
+    .sidebar-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E8DCE5;
+        border-radius: 12px;
+        padding: 0.75rem 0.9rem;
+        margin-bottom: 0.65rem;
+        box-shadow: 0 2px 6px rgba(31, 36, 33, 0.04);
+    }
+    .sidebar-card-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6B2D5C;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.2rem;
+    }
+    .sidebar-card-value {
+        font-size: 0.90rem;
+        font-weight: 500;
+        color: #1F2421;
+        line-height: 1.35;
+    }
+
+    /* Target Class Pill Badges */
+    .pill-row {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 0.35rem;
+    }
+    .pill-kecimen {
+        background-color: #E6F2EA;
+        color: #245C38;
+        border: 1px solid #B7DEC5;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+    .pill-besni {
+        background-color: #FDF1DF;
+        color: #8E5410;
+        border: 1px solid #ECCB96;
+        padding: 0.32rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    /* Styling Kontainer & Kartu */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF;
+        border-radius: 12px !important;
+        border: 1px solid #E7DCE4 !important;
+        box-shadow: 0 3px 12px rgba(31, 36, 33, 0.04);
+    }
+
+    /* Styling Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 0.5rem;
+        background-color: #F2ECF1;
+        padding: 0.35rem;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+    .stTabs [data-baseweb="tab"] {
+        border-radius: 9px;
+        padding: 0.55rem 1.1rem;
+        font-weight: 600;
+        color: #4A3D47;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: #FFFFFF !important;
+        color: #6B2D5C !important;
+        box-shadow: 0 2px 6px rgba(107, 45, 92, 0.12);
+    }
+
+    /* Styling Tombol */
+    .stButton > button {
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #6B2D5C 0%, #863873 100%);
+        border: none;
+        color: #FFFFFF;
+        padding: 0.65rem 1.25rem;
+        box-shadow: 0 4px 12px rgba(107, 45, 92, 0.24);
+    }
+    .stButton > button[kind="primary"]:hover {
+        box-shadow: 0 6px 16px rgba(107, 45, 92, 0.32);
+        transform: translateY(-1px);
+    }
+    .stButton > button[kind="secondary"] {
+        background-color: #FFFFFF;
+        border: 1px solid #D9C8D5;
+        color: #3D2838;
+    }
+    .stButton > button[kind="secondary"]:hover {
+        border-color: #6B2D5C;
+        color: #6B2D5C;
+        background-color: #FAF4F8;
+    }
+
+    /* Kartu Hasil Prediksi */
+    .result-badge {
+        display: inline-block;
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 0.35rem 0 0.85rem 0;
+    }
+    .badge-kecimen {
+        background-color: #E6F2EA;
+        color: #1F5B35;
+        border: 1px solid #A8D7B8;
+    }
+    .badge-besni {
+        background-color: #FDF1DF;
+        color: #8D510B;
+        border: 1px solid #E9C182;
+    }
+    .big-conf {
+        font-size: 2.15rem;
+        font-weight: 800;
+        color: #6B2D5C;
+        line-height: 1.1;
+        margin-bottom: 0.25rem;
+    }
+    .conf-caption {
+        font-size: 0.85rem;
+        color: #5A625E;
+        margin-bottom: 0.9rem;
+    }
+
+    /* Metric Summary Cards untuk Batch & Tab 3 */
+    .soft-metric-card {
+        background: #FFFFFF;
+        border: 1px solid #E7DCE4;
+        border-left: 4px solid #6B2D5C;
+        border-radius: 12px;
+        padding: 0.9rem 1.1rem;
+        box-shadow: 0 2px 8px rgba(31, 36, 33, 0.04);
+    }
+    .soft-metric-card.amber {
+        border-left-color: #C88A36;
+    }
+    .soft-metric-card.sage {
+        border-left-color: #3B7A57;
+    }
+    .soft-metric-label {
+        font-size: 0.80rem;
+        font-weight: 600;
+        color: #5C6360;
+        margin-bottom: 0.25rem;
+    }
+    .soft-metric-val {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #1F2421;
+    }
+
+    /* Step Guide Badges Tab 2 */
+    .step-pill {
+        display: inline-block;
+        background-color: #F3EBF1;
+        color: #6B2D5C;
+        font-weight: 700;
+        font-size: 0.78rem;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.45rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 # Path relatif dari root workspace
@@ -32,10 +278,10 @@ FEATURE_HELP = {
     "Area": "Luas area piksel di dalam batas butir kismis (rentang data: 25.387 – 235.047).",
     "MajorAxisLength": "Panjang sumbu utama elips kismis (rentang data: 225,63 – 997,29).",
     "MinorAxisLength": "Panjang sumbu minor elips kismis (rentang data: 143,71 – 492,28).",
-    "Eccentricity": "Kelonjongan elips kismis, 0–1 (rentang data: 0,3487 – 0,9621).",
+    "Eccentricity": "Tingkat kelonjongan elips kismis, bernilai 0–1 (rentang data: 0,3487 – 0,9621).",
     "ConvexArea": "Luas poligon cembung terkecil / convex hull (rentang data: 26.139 – 278.217).",
-    "Extent": "Rasio luas kismis terhadap kotak pembatas (rentang data: 0,3799 – 0,8355).",
-    "Perimeter": "Panjang keliling batas luar butir kismis (rentang data: 619,07 – 2.697,75).",
+    "Extent": "Rasio luas area kismis terhadap kotak pembatasnya (rentang data: 0,3799 – 0,8355).",
+    "Perimeter": "Panjang keliling batas luar butir kismis dalam piksel (rentang data: 619,07 – 2.697,75).",
 }
 
 # Sampel nyata representatif dari Dataset/Raisin_Dataset.xlsx
@@ -129,28 +375,67 @@ init_session_state()
 scaler, mlp_model, logreg_model = load_artifacts()
 comparison_df, perm_df, eval_json, template_csv = load_evaluation_data()
 
-# Sidebar informasi ringkas proyek
+# ==============================================================================
+# SIDEBAR TERSTRUKTUR
+# ==============================================================================
 with st.sidebar:
-    st.header("ℹ️ Informasi Proyek")
+    st.markdown("### 🍇 Informasi Proyek")
     st.markdown(
         """
-        **Kelompok:** Kelompok Melati  
-        **Studi Kasus:** Klasifikasi Varietas Kismis (*Kecimen* vs *Besni*)  
-        **Dataset:** *Raisin Dataset* (900 sampel, 7 fitur morfologi)  
-        **Model Utama:** MLP Tuned `(128, 64)`, aktivasi `tanh`, `alpha=0.001`  
-        **Baseline:** Logistic Regression  
-        **Reproducibility:** `RANDOM_STATE = 42`
-        """
+        <div class="sidebar-card">
+            <div class="sidebar-card-label">👥 Kelompok</div>
+            <div class="sidebar-card-value">Kelompok Melati (PjBL Machine Learning)</div>
+        </div>
+        <div class="sidebar-card">
+            <div class="sidebar-card-label">📊 Dataset</div>
+            <div class="sidebar-card-value">Raisin Dataset — 900 sampel (450 Kecimen, 450 Besni) &amp; 7 fitur morfologi</div>
+        </div>
+        <div class="sidebar-card">
+            <div class="sidebar-card-label">🧠 Model Utama</div>
+            <div class="sidebar-card-value">MLP Tuned <code>(128, 64)</code>, aktivasi <code>tanh</code>, <code>alpha=0.001</code></div>
+        </div>
+        <div class="sidebar-card">
+            <div class="sidebar-card-label">📏 Model Pembanding</div>
+            <div class="sidebar-card-value">Logistic Regression (Baseline Linear)</div>
+        </div>
+        <div class="sidebar-card">
+            <div class="sidebar-card-label">🔁 Reproducibility</div>
+            <div class="sidebar-card-value"><code>RANDOM_STATE = 42</code> &amp; <code>StandardScaler</code></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    st.divider()
-    st.caption("Pemetaan Kelas Target:")
-    st.code("0 -> Kecimen\n1 -> Besni", language="text")
 
-# Judul Utama
-st.title("🍇 Klasifikasi Varietas Kismis (Kecimen vs Besni) — Kelompok Melati")
+    st.markdown("#### 🏷️ Pemetaan Kelas Target")
+    st.markdown(
+        """
+        <div class="pill-row">
+            <span class="pill-kecimen">0 → Kecimen</span>
+            <span class="pill-besni">1 → Besni</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+# ==============================================================================
+# HERO HEADER BANNER
+# ==============================================================================
 st.markdown(
-    "Aplikasi interaktif untuk memprediksi varietas kismis berdasarkan **7 fitur morfologi** "
-    "menggunakan model ***Multilayer Perceptron* (MLP)** terlatih serta membandingkannya dengan *baseline* ***Logistic Regression***."
+    """
+    <div class="hero-banner">
+        <div class="hero-title">🍇 Klasifikasi Varietas Kismis (Kecimen vs Besni)</div>
+        <div class="hero-subtitle">
+            Sistem klasifikasi berbasis fitur morfologi kuantitatif menggunakan algoritma
+            <strong>Multilayer Perceptron (MLP)</strong> terlatih dan pembanding <strong>Logistic Regression</strong>.
+        </div>
+        <div class="hero-badges">
+            <span class="hero-badge">👥 Kelompok Melati</span>
+            <span class="hero-badge hero-badge-gold">🧠 MLP Tuned (128, 64) · Tanh</span>
+            <span class="hero-badge">📦 Raisin Dataset · 900 Sampel</span>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 tab1, tab2, tab3 = st.tabs(
@@ -165,46 +450,56 @@ tab1, tab2, tab3 = st.tabs(
 # TAB 1: PREDIKSI SATUAN
 # ==============================================================================
 with tab1:
-    st.subheader("Demo Prediksi Satuan")
-    st.write("Gunakan tombol *preset* untuk mengisi contoh sampel nyata dari dataset, atau masukkan nilai fitur secara manual.")
+    with st.container(border=True):
+        st.markdown("#### ⚡ Kontrol Cepat (*Preset* Sampel Nyata)")
+        st.caption("Pilih contoh sampel asli dari dataset untuk mengisi otomatis 7 fitur morfologi, atau ubah nilainya secara manual di bawah.")
+        col_p1, col_p2, col_p3, _ = st.columns([1.3, 1.3, 1.0, 2.4])
+        with col_p1:
+            st.button(
+                "🟢 Isi Contoh Kecimen",
+                on_click=set_input_preset,
+                args=(PRESET_KECIMEN,),
+                width="stretch",
+            )
+        with col_p2:
+            st.button(
+                "🟠 Isi Contoh Besni",
+                on_click=set_input_preset,
+                args=(PRESET_BESNI,),
+                width="stretch",
+            )
+        with col_p3:
+            st.button(
+                "🔄 Reset",
+                on_click=set_input_preset,
+                args=(DEFAULT_INPUT,),
+                width="stretch",
+            )
 
-    col_p1, col_p2, col_p3, _ = st.columns([1.3, 1.3, 1.0, 3.0])
-    with col_p1:
-        st.button(
-            "🟢 Isi Contoh Kecimen",
-            on_click=set_input_preset,
-            args=(PRESET_KECIMEN,),
-            use_container_width=True,
-        )
-    with col_p2:
-        st.button(
-            "🟠 Isi Contoh Besni",
-            on_click=set_input_preset,
-            args=(PRESET_BESNI,),
-            use_container_width=True,
-        )
-    with col_p3:
-        st.button(
-            "🔄 Reset",
-            on_click=set_input_preset,
-            args=(DEFAULT_INPUT,),
-            use_container_width=True,
-        )
+    col_dim, col_shape = st.columns([1.35, 1.0])
+    with col_dim:
+        with st.container(border=True):
+            st.markdown("#### 📐 Dimensi Ukuran Butir Kismis")
+            d1, d2 = st.columns(2)
+            with d1:
+                area = st.number_input("Area (px²)", min_value=0.0, format="%.4f", key="input_Area", help=FEATURE_HELP["Area"])
+                major_axis = st.number_input("MajorAxisLength (px)", min_value=0.0, format="%.4f", key="input_MajorAxisLength", help=FEATURE_HELP["MajorAxisLength"])
+                perimeter = st.number_input("Perimeter (px)", min_value=0.0, format="%.4f", key="input_Perimeter", help=FEATURE_HELP["Perimeter"])
+            with d2:
+                convex_area = st.number_input("ConvexArea (px²)", min_value=0.0, format="%.4f", key="input_ConvexArea", help=FEATURE_HELP["ConvexArea"])
+                minor_axis = st.number_input("MinorAxisLength (px)", min_value=0.0, format="%.4f", key="input_MinorAxisLength", help=FEATURE_HELP["MinorAxisLength"])
 
-    st.markdown("---")
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        area = st.number_input("Area", min_value=0.0, format="%.4f", key="input_Area", help=FEATURE_HELP["Area"])
-        major_axis = st.number_input("MajorAxisLength", min_value=0.0, format="%.4f", key="input_MajorAxisLength", help=FEATURE_HELP["MajorAxisLength"])
-        minor_axis = st.number_input("MinorAxisLength", min_value=0.0, format="%.4f", key="input_MinorAxisLength", help=FEATURE_HELP["MinorAxisLength"])
-    with c2:
-        eccentricity = st.number_input("Eccentricity", min_value=0.0, max_value=1.0, format="%.4f", key="input_Eccentricity", help=FEATURE_HELP["Eccentricity"])
-        convex_area = st.number_input("ConvexArea", min_value=0.0, format="%.4f", key="input_ConvexArea", help=FEATURE_HELP["ConvexArea"])
-    with c3:
-        extent = st.number_input("Extent", min_value=0.0, max_value=1.0, format="%.4f", key="input_Extent", help=FEATURE_HELP["Extent"])
-        perimeter = st.number_input("Perimeter", min_value=0.0, format="%.4f", key="input_Perimeter", help=FEATURE_HELP["Perimeter"])
+    with col_shape:
+        with st.container(border=True):
+            st.markdown("#### 🧬 Bentuk & Proporsi Geometri")
+            eccentricity = st.number_input("Eccentricity (0–1)", min_value=0.0, max_value=1.0, format="%.4f", key="input_Eccentricity", help=FEATURE_HELP["Eccentricity"])
+            extent = st.number_input("Extent (0–1)", min_value=0.0, max_value=1.0, format="%.4f", key="input_Extent", help=FEATURE_HELP["Extent"])
+            st.info("💡 **Tips:** `Perimeter` dan `ConvexArea` merupakan dua fitur paling berpengaruh dalam membedakan varietas *Kecimen* dan *Besni*.")
 
-    if st.button("🚀 Prediksi Varietas", type="primary"):
+    predict_clicked = st.button("🚀 Prediksi Varietas Kismis", type="primary", width="stretch")
+
+    if predict_clicked:
+        # Pertahankan urutan fitur persis seperti FEATURES
         input_df = pd.DataFrame(
             [
                 {
@@ -223,59 +518,88 @@ with tab1:
         lr_pred, lr_prob = predict_dataframe(input_df, scaler, logreg_model)
 
         label_map = {0: "Kecimen", 1: "Besni"}
-        mlp_label = label_map[int(mlp_pred[0])]
-        lr_label = label_map[int(lr_pred[0])]
+        mlp_cls = int(mlp_pred[0])
+        lr_cls = int(lr_pred[0])
+        mlp_label = label_map[mlp_cls]
+        lr_label = label_map[lr_cls]
 
         prob_kecimen = float(mlp_prob[0][0])
         prob_besni = float(mlp_prob[0][1])
+        mlp_conf = max(prob_kecimen, prob_besni)
+        lr_conf = float(lr_prob[0][lr_cls])
 
-        st.markdown("### Hasil Prediksi")
-        res_col1, res_col2 = st.columns([1.4, 1.0])
+        st.markdown("### 🎯 Hasil Klasifikasi")
+        res_col1, res_col2 = st.columns([1.35, 1.0])
 
         with res_col1:
             with st.container(border=True):
-                st.markdown("#### 🧠 Model Utama: MLP Tuned")
-                if mlp_label == "Kecimen":
-                    st.success(f"**Prediksi Varietas: {mlp_label} (Kelas 0)**")
-                else:
-                    st.warning(f"**Prediksi Varietas: {mlp_label} (Kelas 1)**")
+                st.markdown("#### 🧠 Model Utama: MLP Tuned `(128, 64)`")
+                badge_cls = "badge-kecimen" if mlp_label == "Kecimen" else "badge-besni"
+                st.markdown(
+                    f"""
+                    <span class="result-badge {badge_cls}">Varietas: {mlp_label} (Kelas {mlp_cls})</span>
+                    <div class="big-conf">{mlp_conf * 100:.2f}%</div>
+                    <div class="conf-caption">Tingkat keyakinan (<em>confidence score</em>) model MLP Tuned</div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
                 m1, m2 = st.columns(2)
                 m1.metric("Probabilitas Kecimen (0)", f"{prob_kecimen * 100:.2f}%")
                 m2.metric("Probabilitas Besni (1)", f"{prob_besni * 100:.2f}%")
 
-                st.caption("Tingkat Keyakinan (*Confidence*) Kecimen (0):")
+                st.caption("Distribusi Probabilitas — Kecimen (0):")
                 st.progress(prob_kecimen)
-                st.caption("Tingkat Keyakinan (*Confidence*) Besni (1):")
+                st.caption("Distribusi Probabilitas — Besni (1):")
                 st.progress(prob_besni)
 
         with res_col2:
             with st.container(border=True):
                 st.markdown("#### 📏 Pembanding: Logistic Regression")
-                lr_conf = float(lr_prob[0][int(lr_pred[0])])
-                st.info(f"**Prediksi Baseline: {lr_label} (Kelas {int(lr_pred[0])})**")
-                st.metric("Keyakinan Model Baseline", f"{lr_conf * 100:.2f}%")
+                lr_badge_cls = "badge-kecimen" if lr_label == "Kecimen" else "badge-besni"
+                st.markdown(
+                    f"""
+                    <span class="result-badge {lr_badge_cls}">Baseline: {lr_label} (Kelas {lr_cls})</span>
+                    <div class="big-conf" style="color:#8A5233;">{lr_conf * 100:.2f}%</div>
+                    <div class="conf-caption">Tingkat keyakinan model <em>baseline</em> linear</div>
+                    """,
+                    unsafe_allow_html=True,
+                )
                 if mlp_label == lr_label:
-                    st.caption("✅ Kedua model sepakat pada prediksi varietas ini.")
+                    st.success("✅ **Selaras:** Kedua model sepakat memprediksi varietas **" + mlp_label + "**.")
                 else:
-                    st.caption("⚠️ Terdapat perbedaan prediksi antara MLP Tuned dan Logistic Regression.")
+                    st.warning(
+                        f"⚠️ **Berbeda:** MLP Tuned memprediksi **{mlp_label}**, sedangkan Logistic Regression memprediksi **{lr_label}**."
+                    )
 
 # ==============================================================================
 # TAB 2: PREDIKSI MASSAL (BATCH)
 # ==============================================================================
 with tab2:
-    st.subheader("Prediksi Massal (Batch CSV / Excel)")
-    st.write("Unggah file `.csv` atau `.xlsx` yang memuat 7 kolom fitur morfologi kismis untuk diprediksi secara massal menggunakan **MLP Tuned**.")
+    st.markdown("### 📂 Prediksi Massal (*Batch Prediction*)")
+    st.write("Ikuti 3 langkah di bawah untuk mengklasifikasikan banyak sampel kismis sekaligus menggunakan **MLP Tuned**.")
 
-    if template_csv:
-        st.download_button(
-            label="📥 Download Template CSV Contoh (10 Sampel)",
-            data=template_csv,
-            file_name="template_raisin_10_samples.csv",
-            mime="text/csv",
-        )
+    step_c1, step_c2 = st.columns([1.0, 1.45])
+    with step_c1:
+        with st.container(border=True):
+            st.markdown('<span class="step-pill">LANGKAH 1</span>', unsafe_allow_html=True)
+            st.markdown("#### Unduh Template CSV")
+            st.caption("Gunakan contoh 10 baris nyata dari *Raisin Dataset* (tanpa kolom `Class`) untuk menguji fitur prediksi massal.")
+            if template_csv:
+                st.download_button(
+                    label="📥 Download Template CSV Contoh (10 Sampel)",
+                    data=template_csv,
+                    file_name="template_raisin_10_samples.csv",
+                    mime="text/csv",
+                    width="stretch",
+                )
 
-    uploaded_file = st.file_uploader("Pilih file CSV atau Excel", type=["csv", "xlsx"])
+    with step_c2:
+        with st.container(border=True):
+            st.markdown('<span class="step-pill">LANGKAH 2</span>', unsafe_allow_html=True)
+            st.markdown("#### Unggah File Data (`.csv` atau `.xlsx`)")
+            st.caption("Pastikan file memuat 7 kolom fitur wajib: `Area`, `MajorAxisLength`, `MinorAxisLength`, `Eccentricity`, `ConvexArea`, `Extent`, `Perimeter`.")
+            uploaded_file = st.file_uploader("Pilih file CSV atau Excel", type=["csv", "xlsx"], label_visibility="collapsed")
 
     if uploaded_file is not None:
         try:
@@ -286,7 +610,10 @@ with tab2:
 
             missing_cols = [col for col in FEATURES if col not in batch_df.columns]
             if missing_cols:
-                st.error(f"Kolom wajib tidak ditemukan: {', '.join(missing_cols)}. Pastikan file memiliki 7 kolom fitur: {', '.join(FEATURES)}.")
+                st.error(
+                    f"Kolom wajib tidak ditemukan: {', '.join(missing_cols)}. "
+                    f"Pastikan file memiliki 7 kolom fitur: {', '.join(FEATURES)}."
+                )
             elif batch_df[FEATURES].isnull().any().any():
                 st.error("Terdapat nilai kosong (NaN) pada kolom fitur. Harap lengkapi data sebelum prediksi.")
             else:
@@ -301,22 +628,52 @@ with tab2:
                 n_kecimen = int((preds == 0).sum())
                 n_besni = int((preds == 1).sum())
 
+                st.markdown("#### Ringkasan Hasil Prediksi")
                 s1, s2, s3 = st.columns(3)
-                s1.metric("Total Sampel Diprediksi", total_rows)
-                s2.metric("Prediksi Kecimen (0)", f"{n_kecimen} ({n_kecimen / total_rows * 100:.1f}%)")
-                s3.metric("Prediksi Besni (1)", f"{n_besni} ({n_besni / total_rows * 100:.1f}%)")
+                with s1:
+                    st.markdown(
+                        f"""
+                        <div class="soft-metric-card">
+                            <div class="soft-metric-label">Total Sampel Diprediksi</div>
+                            <div class="soft-metric-val">{total_rows}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                with s2:
+                    st.markdown(
+                        f"""
+                        <div class="soft-metric-card sage">
+                            <div class="soft-metric-label">Prediksi Kecimen (0)</div>
+                            <div class="soft-metric-val">{n_kecimen} <span style="font-size:0.95rem;color:#3B7A57;">({n_kecimen / total_rows * 100:.1f}%)</span></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                with s3:
+                    st.markdown(
+                        f"""
+                        <div class="soft-metric-card amber">
+                            <div class="soft-metric-label">Prediksi Besni (1)</div>
+                            <div class="soft-metric-val">{n_besni} <span style="font-size:0.95rem;color:#8E5410;">({n_besni / total_rows * 100:.1f}%)</span></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
 
-                st.markdown("#### Pratinjau Hasil Prediksi")
-                st.dataframe(result_df, use_container_width=True)
+                with st.container(border=True):
+                    st.markdown('<span class="step-pill">LANGKAH 3</span>', unsafe_allow_html=True)
+                    st.markdown("#### Pratinjau & Unduh Hasil Prediksi")
+                    st.dataframe(result_df, width="stretch")
 
-                out_csv = result_df.to_csv(index=False).encode("utf-8")
-                st.download_button(
-                    label="💾 Download Hasil Prediksi (.csv)",
-                    data=out_csv,
-                    file_name="hasil_prediksi_kismis_mlp.csv",
-                    mime="text/csv",
-                    type="primary",
-                )
+                    out_csv = result_df.to_csv(index=False).encode("utf-8")
+                    st.download_button(
+                        label="💾 Download Hasil Prediksi (.csv)",
+                        data=out_csv,
+                        file_name="hasil_prediksi_kismis_mlp.csv",
+                        mime="text/csv",
+                        type="primary",
+                    )
         except Exception as exc:
             st.error(f"Gagal memproses file: {exc}")
 
@@ -324,7 +681,7 @@ with tab2:
 # TAB 3: PERFORMA & INTERPRETASI MODEL
 # ==============================================================================
 with tab3:
-    st.subheader("Performa & Interpretasi Model")
+    st.markdown("### 📊 Performa & Interpretasi Model")
 
     best_params = eval_json.get("mlp_best_params", {})
     p1, p2, p3, p4 = st.columns(4)
@@ -333,17 +690,36 @@ with tab3:
     p3.metric("Regularisasi (alpha)", str(best_params.get("alpha", "-")))
     p4.metric("5-Fold CV ROC-AUC", f"{eval_json.get('mlp_best_cv_roc_auc', 0):.4f}")
 
-    st.markdown("#### Tabel Perbandingan Metrik pada Data Uji (180 Sampel)")
-    st.dataframe(comparison_df, use_container_width=True, hide_index=True)
+    t_col1, t_col2 = st.columns(2)
+    with t_col1:
+        with st.container(border=True):
+            st.markdown("#### 📋 Perbandingan Metrik pada Data Uji (180 Sampel)")
+            st.dataframe(comparison_df, width="stretch", hide_index=True)
+    with t_col2:
+        with st.container(border=True):
+            st.markdown("#### 🏆 Peringkat *Permutation Feature Importance*")
+            st.dataframe(perm_df, width="stretch", hide_index=True)
 
-    st.markdown("#### Peringkat *Permutation Feature Importance* (MLP Tuned)")
-    st.dataframe(perm_df, use_container_width=True, hide_index=True)
-
-    st.markdown("#### Visualisasi Evaluasi dan Analisis Lanjutan")
+    st.markdown("#### 📈 Visualisasi Evaluasi & Analisis Lanjutan")
     g1, g2 = st.columns(2)
     with g1:
-        st.image(str(OUTPUTS_DIR / "confusion_matrix_comparison.png"), caption="1. Confusion Matrix: Logistic Regression vs MLP Tuned", use_container_width=True)
-        st.image(str(OUTPUTS_DIR / "mlp_loss_curve.png"), caption="3. Kurva Loss & Early Stopping MLP Terbaik", use_container_width=True)
+        with st.container(border=True):
+            st.markdown("**1. Confusion Matrix: Logistic Regression vs MLP Tuned**")
+            st.image(str(OUTPUTS_DIR / "confusion_matrix_comparison.png"), width="stretch")
+            st.caption("Performa kedua model pada 180 data uji sangat berimbang, dengan MLP Tuned mencatat False Negative lebih rendah (8 vs 9).")
+
+        with st.container(border=True):
+            st.markdown("**3. Kurva Loss & Early Stopping MLP Terbaik**")
+            st.image(str(OUTPUTS_DIR / "mlp_loss_curve.png"), width="stretch")
+            st.caption("Kurva training loss menurun mulus dan berhenti otomatis pada epoch ke-31 tanpa indikasi overfitting.")
+
     with g2:
-        st.image(str(OUTPUTS_DIR / "roc_curve_comparison.png"), caption="2. Perbandingan Kurva ROC pada Data Uji", use_container_width=True)
-        st.image(str(OUTPUTS_DIR / "permutation_feature_importance.png"), caption="4. Permutation Feature Importance (ROC-AUC & Accuracy Drop)", use_container_width=True)
+        with st.container(border=True):
+            st.markdown("**2. Perbandingan Kurva ROC pada Data Uji**")
+            st.image(str(OUTPUTS_DIR / "roc_curve_comparison.png"), width="stretch")
+            st.caption("Kedua model memiliki daya pisah probabilistik sangat tinggi dengan nilai ROC-AUC di atas 0,95.")
+
+        with st.container(border=True):
+            st.markdown("**4. Permutation Feature Importance (ROC-AUC & Accuracy Drop)**")
+            st.image(str(OUTPUTS_DIR / "permutation_feature_importance.png"), width="stretch")
+            st.caption("Fitur Perimeter menjadi penentu paling dominan dalam klasifikasi varietas Kecimen dan Besni.")

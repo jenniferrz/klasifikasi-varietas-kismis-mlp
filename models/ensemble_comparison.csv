@@ -1,0 +1,5 @@
+Model,5-Fold CV ROC-AUC,Train Accuracy,Test Accuracy,Precision,Recall,F1-Score,ROC-AUC
+Logistic Regression (Baseline),0.9169,0.8569,0.9222,0.9419,0.9,0.9205,0.959
+MLP Tuned (Best Model),0.9213,0.8583,0.9167,0.9213,0.9111,0.9162,0.9569
+Soft Voting (MLP + LogReg),0.9196,0.8583,0.9222,0.9419,0.9,0.9205,0.9589
+Stacking (MLP + LogReg + SVC),0.923,0.8597,0.9222,0.9419,0.9,0.9205,0.957
