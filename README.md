@@ -44,7 +44,8 @@ Evaluasi pada data uji (`180 sampel`):
 │   ├── Tahap_1_Proposal_Singkat.md
 │   ├── Tahap_1_Materi_Presentasi_Singkat.md
 │   ├── Tahap_2_Catatan_Keputusan_Prapemrosesan.md
-│   └── Tahap_3_Hasil_Pemodelan_dan_Evaluasi.md
+│   ├── Tahap_3_Hasil_Pemodelan_dan_Evaluasi.md
+│   └── Laporan_Akhir_PjBL_Kelompok_Melati.pdf
 ├── models/
 │   ├── scaler.joblib
 │   ├── logreg_baseline.joblib
