@@ -318,17 +318,24 @@ DEFAULT_INPUT = {
 
 @st.cache_resource
 def load_artifacts():
-    """Memuat scaler dan model terlatih dari folder models/."""
+    """Memuat scaler dan model terlatih dari folder models/ (termasuk ensemble opsional)."""
     scaler = joblib.load(MODELS_DIR / "scaler.joblib")
     mlp_model = joblib.load(MODELS_DIR / "mlp_best_model.joblib")
     logreg_model = joblib.load(MODELS_DIR / "logreg_baseline.joblib")
-    return scaler, mlp_model, logreg_model
+
+    voting_path = MODELS_DIR / "voting_model.joblib"
+    stacking_path = MODELS_DIR / "stacking_model.joblib"
+    voting_model = joblib.load(voting_path) if voting_path.exists() else None
+    stacking_model = joblib.load(stacking_path) if stacking_path.exists() else None
+    return scaler, mlp_model, logreg_model, voting_model, stacking_model
 
 
 @st.cache_data
 def load_evaluation_data():
-    """Memuat metrik evaluasi, permutation importance, dan template contoh."""
+    """Memuat metrik evaluasi, komparasi ensemble, permutation importance, dan template contoh."""
     comparison_df = pd.read_csv(MODELS_DIR / "model_comparison.csv")
+    ensemble_path = MODELS_DIR / "ensemble_comparison.csv"
+    ensemble_df = pd.read_csv(ensemble_path) if ensemble_path.exists() else comparison_df
     perm_df = pd.read_csv(MODELS_DIR / "permutation_importance.csv")
     with open(MODELS_DIR / "evaluation_results.json", "r", encoding="utf-8") as f:
         eval_json = json.load(f)
@@ -345,7 +352,7 @@ def load_evaluation_data():
         )[FEATURES]
         template_csv = sample_df.to_csv(index=False).encode("utf-8")
 
-    return comparison_df, perm_df, eval_json, template_csv
+    return comparison_df, ensemble_df, perm_df, eval_json, template_csv
 
 
 def set_input_preset(values: dict):
@@ -372,8 +379,8 @@ def predict_dataframe(df_features: pd.DataFrame, scaler, model):
 
 # Inisialisasi state dan muat artefak
 init_session_state()
-scaler, mlp_model, logreg_model = load_artifacts()
-comparison_df, perm_df, eval_json, template_csv = load_evaluation_data()
+scaler, mlp_model, logreg_model, voting_model, stacking_model = load_artifacts()
+comparison_df, ensemble_df, perm_df, eval_json, template_csv = load_evaluation_data()
 
 # ==============================================================================
 # SIDEBAR TERSTRUKTUR
@@ -555,22 +562,45 @@ with tab1:
 
         with res_col2:
             with st.container(border=True):
-                st.markdown("#### 📏 Pembanding: Logistic Regression")
+                st.markdown("#### 📏 Pembanding: Baseline & Ensemble Learning")
                 lr_badge_cls = "badge-kecimen" if lr_label == "Kecimen" else "badge-besni"
                 st.markdown(
                     f"""
-                    <span class="result-badge {lr_badge_cls}">Baseline: {lr_label} (Kelas {lr_cls})</span>
+                    <span class="result-badge {lr_badge_cls}">Logistic Regression: {lr_label} (Kelas {lr_cls})</span>
                     <div class="big-conf" style="color:#8A5233;">{lr_conf * 100:.2f}%</div>
                     <div class="conf-caption">Tingkat keyakinan model <em>baseline</em> linear</div>
                     """,
                     unsafe_allow_html=True,
                 )
-                if mlp_label == lr_label:
-                    st.success("✅ **Selaras:** Kedua model sepakat memprediksi varietas **" + mlp_label + "**.")
+
+                comp_rows = [
+                    {"Model": "MLP Tuned (Utama)", "Prediksi": mlp_label, "Keyakinan": f"{mlp_conf * 100:.2f}%"},
+                    {"Model": "Logistic Regression", "Prediksi": lr_label, "Keyakinan": f"{lr_conf * 100:.2f}%"},
+                ]
+                if voting_model is not None:
+                    v_pred, v_prob = predict_dataframe(input_df, scaler, voting_model)
+                    v_cls = int(v_pred[0])
+                    comp_rows.append({
+                        "Model": "Soft Voting (MLP+LogReg)",
+                        "Prediksi": label_map[v_cls],
+                        "Keyakinan": f"{float(v_prob[0][v_cls]) * 100:.2f}%",
+                    })
+                if stacking_model is not None:
+                    s_pred, s_prob = predict_dataframe(input_df, scaler, stacking_model)
+                    s_cls = int(s_pred[0])
+                    comp_rows.append({
+                        "Model": "Stacking (MLP+LogReg+SVC)",
+                        "Prediksi": label_map[s_cls],
+                        "Keyakinan": f"{float(s_prob[0][s_cls]) * 100:.2f}%",
+                    })
+
+                st.dataframe(pd.DataFrame(comp_rows), width="stretch", hide_index=True)
+
+                unique_preds = {r["Prediksi"] for r in comp_rows}
+                if len(unique_preds) == 1:
+                    st.success(f"✅ **Konsensus Penuh:** Seluruh model sepakat memprediksi varietas **{mlp_label}**.")
                 else:
-                    st.warning(
-                        f"⚠️ **Berbeda:** MLP Tuned memprediksi **{mlp_label}**, sedangkan Logistic Regression memprediksi **{lr_label}**."
-                    )
+                    st.warning("⚠️ **Ada Perbedaan:** Model utama **MLP Tuned** memprediksi **" + mlp_label + "**, sementara pembanding berbeda.")
 
 # ==============================================================================
 # TAB 2: PREDIKSI MASSAL (BATCH)
@@ -618,11 +648,26 @@ with tab2:
                 st.error("Terdapat nilai kosong (NaN) pada kolom fitur. Harap lengkapi data sebelum prediksi.")
             else:
                 preds, probs = predict_dataframe(batch_df, scaler, mlp_model)
+                lr_preds, lr_probs = predict_dataframe(batch_df, scaler, logreg_model)
+
                 result_df = batch_df.copy()
                 result_df["Prediksi_Kelas"] = preds
                 result_df["Prediksi_Varietas"] = result_df["Prediksi_Kelas"].map({0: "Kecimen", 1: "Besni"})
                 result_df["Probabilitas_Kecimen"] = probs[:, 0].round(4)
                 result_df["Probabilitas_Besni"] = probs[:, 1].round(4)
+
+                result_df["Prediksi_LogReg"] = pd.Series(lr_preds).map({0: "Kecimen", 1: "Besni"}).values
+                result_df["Prob_Besni_LogReg"] = lr_probs[:, 1].round(4)
+
+                if voting_model is not None:
+                    v_preds, v_probs = predict_dataframe(batch_df, scaler, voting_model)
+                    result_df["Prediksi_Voting"] = pd.Series(v_preds).map({0: "Kecimen", 1: "Besni"}).values
+                    result_df["Prob_Besni_Voting"] = v_probs[:, 1].round(4)
+
+                if stacking_model is not None:
+                    s_preds, s_probs = predict_dataframe(batch_df, scaler, stacking_model)
+                    result_df["Prediksi_Stacking"] = pd.Series(s_preds).map({0: "Kecimen", 1: "Besni"}).values
+                    result_df["Prob_Besni_Stacking"] = s_probs[:, 1].round(4)
 
                 total_rows = len(result_df)
                 n_kecimen = int((preds == 0).sum())
@@ -693,8 +738,8 @@ with tab3:
     t_col1, t_col2 = st.columns(2)
     with t_col1:
         with st.container(border=True):
-            st.markdown("#### 📋 Perbandingan Metrik pada Data Uji (180 Sampel)")
-            st.dataframe(comparison_df, width="stretch", hide_index=True)
+            st.markdown("#### 📋 Perbandingan 4 Model (Baseline, MLP & Ensemble)")
+            st.dataframe(ensemble_df, width="stretch", hide_index=True)
     with t_col2:
         with st.container(border=True):
             st.markdown("#### 🏆 Peringkat *Permutation Feature Importance*")
@@ -723,3 +768,10 @@ with tab3:
             st.markdown("**4. Permutation Feature Importance (ROC-AUC & Accuracy Drop)**")
             st.image(str(OUTPUTS_DIR / "permutation_feature_importance.png"), width="stretch")
             st.caption("Fitur Perimeter menjadi penentu paling dominan dalam klasifikasi varietas Kecimen dan Besni.")
+
+    ensemble_img_path = OUTPUTS_DIR / "ensemble_comparison.png"
+    if ensemble_img_path.exists():
+        with st.container(border=True):
+            st.markdown("**5. Perbandingan Model Dasar vs Ensemble Learning (SubCPMK 0714)**")
+            st.image(str(ensemble_img_path), width="stretch")
+            st.caption("Stacking Classifier mencapai skor 5-Fold CV ROC-AUC tertinggi (0,9230), melampaui MLP Tuned (0,9213) dan Logistic Regression (0,9169).")
